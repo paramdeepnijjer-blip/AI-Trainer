@@ -1,0 +1,4 @@
+# Legacy MediaPipe Solutions API (mp.solutions.pose)
+mediapipe==0.10.21
+opencv-contrib-python>=4.8,<5
+numpy>=1.24,<2
