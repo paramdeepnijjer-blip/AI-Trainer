@@ -56,7 +56,6 @@ class poseDetector():
         # convert reflex to inner joint angle (0..180)
         if angle > 180:
             angle = 360 - angle
-        print(angle)
 
 
         # Draw
@@ -83,6 +82,8 @@ def main():
     detector = poseDetector()
     while True:
         success, img = cap.read()
+        if not success:
+            break
         img = detector.findPose(img, True)
         lmList = detector.findPosition(img, draw = True)
         if len(lmList) != 0:
@@ -95,7 +96,10 @@ def main():
 
         cv2.putText(img, str(int(fps)), (70, 50), cv2.FONT_HERSHEY_PLAIN, 3, (255, 0, 0), 3)
         cv2.imshow('Image', img)
-        cv2.waitKey(1)
+        if cv2.waitKey(1) & 0xFF == ord('q'):
+            break
+    cap.release()
+    cv2.destroyAllWindows()
 
 
 if __name__ == ("__main__"):
