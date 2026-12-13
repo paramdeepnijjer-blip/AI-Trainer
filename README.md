@@ -2,7 +2,7 @@
 
 Real-time exercise form tracker using computer vision to count bicep curls with live feedback.
 
-![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)
+![Python](https://img.shields.io/badge/Python-3.11-blue.svg)
 ![OpenCV](https://img.shields.io/badge/OpenCV-4.5+-green.svg)
 ![MediaPipe](https://img.shields.io/badge/MediaPipe-0.8+-orange.svg)
 
@@ -25,25 +25,21 @@ AI Fitness Trainer uses MediaPipe Pose estimation to track body landmarks in rea
 
 ## 🛠️ Technologies
 
-- **Python 3.8+**
+- **Python 3.9–3.12 (suggested environment)**
 - **OpenCV** - Video capture and processing
 - **MediaPipe** - Pose estimation and landmark detection
 - **NumPy** - Numerical computations
 
 ## 📋 Requirements
 
-```txt
-opencv-python>=4.5.0
-mediapipe>=0.8.0
-numpy>=1.19.0
-```
+See [requirements.txt](requirements.txt). The project uses the legacy MediaPipe Solutions API; Python 3.11 is a suggested starting environment. Platform wheel availability and webcam execution have not been independently tested.
 
 ## 🚀 Installation
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/yourusername/ai-fitness-trainer.git
-cd ai-fitness-trainer
+git clone https://github.com/paramdeepnijjer-blip/AI-Trainer.git
+cd AI-Trainer
 ```
 
 2. Install dependencies:
@@ -71,11 +67,11 @@ The angle between shoulder-elbow-wrist is calculated to determine arm position:
 
 ### Rep Counting Logic
 ```python
-if angle == 45°:  # Arm curled up
+if angle <= 45:  # Arm curled up
     count += 0.5
-    direction = "up"
+    direction = "up"  # illustrative pseudocode
     
-if angle == 160°:  # Arm extended down
+if angle >= 160:  # Arm extended down
     count += 0.5
     direction = "down"
 ```
@@ -111,13 +107,11 @@ FLIP = True  # Mirror mode for easier use
 W, H = 1280, 720  # Width x Height
 ```
 
-## 📊 Performance
+## Performance and limitations
 
-- **FPS**: 30+ frames per second on modern hardware
-- **Latency**: <50ms pose detection
-- **Accuracy**: 95%+ rep counting accuracy with proper form
+Live FPS is displayed by the application. No controlled latency or rep-count accuracy benchmark is included. Lighting, camera angle and occlusion can affect results. This is a computer vision demo, not a validated exercise safety assessment.
 
-## 🎥 Demo
+## Application interface
 
 The application displays:
 - Live video feed with pose landmarks
@@ -153,7 +147,7 @@ Edit these variables in `AITrainerProject.py`:
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `CAM_INDEX` | 1 | Camera device index |
+| `CAM_INDEX` | 0 | Camera device index |
 | `FLIP` | True | Horizontal flip for mirror mode |
 | `W, H` | 1280, 720 | Video resolution |
 | `ANGLE_DOWN` | 160 | Threshold for arm extended |
@@ -187,9 +181,9 @@ Contributions are welcome! Feel free to:
 - Suggest new features
 - Submit pull requests
 
-## 📄 License
+## License
 
-This project is open source and available under the MIT License.
+No standalone license file is included.
 
 ## 👨‍💻 Author
 
